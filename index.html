@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>胡方耀 · 个人档案</title>
-<meta name="description" content="十七岁，在临沂。做产品，写代码，把想法做成能跑起来的东西。" />
+<title>胡方耀 · 圣殿与鹿冠堡</title>
+<meta name="description" content="十七岁，在临沂。做产品，写代码，把想法做成能跑起来的东西。读一份个人档案，或走进可以自由漫游的鹿冠堡。" />
 <meta name="theme-color" content="#050506" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050506'/%3E%3Cpath d='M32 8 L37 27 L48 12 L41 28 L56 32 L41 37 L48 52 L37 40 L32 56 L27 40 L16 52 L23 37 L8 32 L23 28 L16 12 L27 27 Z' fill='%23c8a55e'/%3E%3C/svg%3E" />
 <style>
@@ -1815,107 +1815,6 @@ a:focus-visible,button:focus-visible,.work:focus-visible,.tl-item:focus-visible{
 .rose circle, .rose line{ vector-effect:non-scaling-stroke; }
 
 /* 入口 */
-.portal{
-  position:fixed; inset:0; z-index:1200;
-  display:grid; place-items:center;
-  background:#14110d;
-  transition:opacity 1s var(--ease), visibility 1s;
-}
-.portal.gone{ opacity:0; visibility:hidden; pointer-events:none; }
-.portal-wall{
-  position:absolute; inset:0;
-  background:
-    radial-gradient(120% 80% at 50% 38%, rgba(74,58,34,.55), rgba(12,10,8,.96) 72%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 92px),
-    #14110d;
-}
-.portal-arch{
-  position:relative; z-index:2;
-  width:min(430px,78vw); height:min(590px,70vh);
-  border-radius:220px 220px 0 0;
-  overflow:hidden;
-  box-shadow:0 50px 140px -40px #000, inset 0 0 80px rgba(0,0,0,.6);
-}
-.portal-light{
-  position:absolute; inset:0;
-  background:radial-gradient(circle at 50% 32%, #fff8e8, #f2d9a6 38%, #c39a4e 66%, #5c4624 100%);
-  opacity:.18;
-  transition:opacity 1.8s ease;
-}
-.portal-doors{
-  position:absolute; inset:0; display:flex;
-  perspective:1500px;
-}
-.p-door{
-  width:50%; height:100%;
-  background:
-    linear-gradient(180deg, transparent 0 16%, #221a12 16% 17.6%, transparent 17.6% 48%, #221a12 48% 49.6%, transparent 49.6% 80%, #221a12 80% 81.6%, transparent 81.6%),
-    radial-gradient(circle at 50% 16%, rgba(230,200,150,.16), transparent 45%),
-    linear-gradient(90deg, rgba(0,0,0,.45), transparent 26%, transparent 74%, rgba(0,0,0,.45)),
-    repeating-linear-gradient(90deg, #3b2b1d 0 10px, #342619 10px 20px),
-    #3b2b1d;
-  box-shadow:inset 0 0 70px rgba(0,0,0,.65);
-  transform-origin:left center;
-  transition:transform 1.6s cubic-bezier(.7,0,.2,1);
-  position:relative;
-}
-.p-door::after{
-  content:""; position:absolute; inset:10% 14%;
-  border:1px solid rgba(210,170,110,.18);
-  border-radius:4px;
-}
-.p-door.r{ transform-origin:right center; }
-.p-door.r::before{
-  content:""; position:absolute; left:13px; top:51%;
-  width:24px; height:24px; border-radius:50%;
-  border:2px solid #1b140e;
-  box-shadow:0 0 0 2px rgba(200,170,120,.14), inset 0 0 6px rgba(0,0,0,.8);
-}
-.portal.opening .p-door.l{ transform:rotateY(-108deg); }
-.portal.opening .p-door.r{ transform:rotateY(108deg); }
-.portal.opening .portal-light{ opacity:1; }
-.portal-doors::after{
-  content:""; position:absolute; left:50%; top:0; bottom:0;
-  width:2px; margin-left:-1px;
-  background:linear-gradient(180deg, transparent, rgba(255,228,170,.6), transparent);
-  filter:blur(1px); opacity:.55;
-  pointer-events:none;
-}
-
-
-.portal-copy{
-  position:absolute; z-index:3; text-align:center;
-  color:#f1e6cc;
-  transition:opacity .9s ease;
-}
-.portal.opening .portal-copy{ opacity:0; }
-.p-kicker{
-  display:block; font-size:9px; letter-spacing:.5em; text-indent:.5em;
-  color:#a98c58; margin-bottom:20px;
-}
-.portal-copy h2{
-  font-family:var(--serif); font-weight:400;
-  font-size:clamp(28px,4.4vw,46px);
-  letter-spacing:.5em; text-indent:.5em;
-  margin:0 0 10px; color:#e8d3a2;
-}
-.p-enter{
-  margin-top:26px;
-  padding:13px 30px;
-  border:1px solid rgba(232,211,162,.5);
-  background:transparent; color:#e8d3a2;
-  font-family:var(--sans); font-size:11px; letter-spacing:.34em; text-indent:.34em;
-  cursor:pointer;
-  transition:background .4s, border-color .4s, color .4s;
-}
-.p-enter:hover{ background:rgba(232,211,162,.12); border-color:#e8d3a2; color:#fff4dc; }
-.p-enter i{ font-style:normal; margin-left:6px; }
-.p-note{
-  display:block; margin-top:16px;
-  font-size:9px; letter-spacing:.3em; text-indent:.3em; color:#8c7a5c;
-}
-
-
 .hero::after{
   content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
   background:
@@ -2209,32 +2108,34 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
   footer{ padding-bottom:86px; }
 }
 </style>
+<link rel="stylesheet" href="lib/hartcrown/entrance.css?v=1">
 </head>
-<body>
+<body class="portal-open">
 <canvas id="cathedral-gl"></canvas>
 <div class="scene-veil"></div>
 
 <!-- 大教堂光（three.js） -->
 <div class="gl-grain" aria-hidden="true"></div>
 
-<!-- 入口：推开教堂的门 -->
-<div class="portal" id="portal">
-  <div class="portal-wall"></div>
-  <div class="portal-arch">
-    <div class="portal-light"></div>
-    <div class="portal-doors">
-      <div class="p-door l"></div>
-      <div class="p-door r"></div>
+<!-- 圣殿与鹿冠堡共用的入口 -->
+<div class="portal" id="portal" role="dialog" aria-modal="true" aria-labelledby="hcTitle">
+  <div class="hc-land" aria-hidden="true"></div>
+  <div class="hc-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hc-gates">
+    <div class="hc-owner"><span></span><svg class="hc-sigil" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="17" stroke="currentColor" stroke-width=".6"/><circle cx="26" cy="26" r="20" stroke="currentColor" stroke-width=".5" stroke-dasharray="1.1 2.04"/><path d="M26 0 29 21 43 9 31 23 52 26 31 29 43 43 29 31 26 52 23 31 9 43 21 29 0 26 21 23 9 9 23 21Z" fill="currentColor"/><path d="m26 21 3 5-3 5-3-5z" fill="#282018"/></svg><span></span></div>
+    <h2 id="hcTitle">胡方耀</h2>
+    <div class="hc-ways">
+      <button id="pEnter" type="button" class="hc-arch" aria-label="进入圣殿，查看胡方耀的个人档案"><span class="hc-scene"><img src="lib/hartcrown/sanctuary.jpg" alt="" width="844" height="1272" fetchpriority="high"></span><span class="hc-frame" aria-hidden="true"></span><span class="hc-inscription"><span lang="en">Personal Archive</span><strong>圣殿</strong><span class="hc-go">进入档案<svg class="hc-arrow" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 7H26M20 1l6 6-6 6"/></svg></span></span></button>
+      <div class="hc-axis" aria-hidden="true"><svg class="hc-sigil" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="17" stroke="currentColor" stroke-width=".6"/><circle cx="26" cy="26" r="20" stroke="currentColor" stroke-width=".5" stroke-dasharray="1.1 2.04"/><path d="M26 0 29 21 43 9 31 23 52 26 31 29 43 43 29 31 26 52 23 31 9 43 21 29 0 26 21 23 9 9 23 21Z" fill="currentColor"/><path d="m26 21 3 5-3 5-3-5z" fill="#282018"/></svg></div>
+      <a id="pCastle" data-castle href="/hartcrown/" class="hc-arch" aria-label="漫游鹿冠堡"><span class="hc-scene"><img src="lib/hartcrown/bridge.jpg" alt="" width="844" height="1272" fetchpriority="high"></span><span class="hc-frame" aria-hidden="true"></span><span class="hc-inscription"><span lang="en">Hartcrown Castle</span><strong>鹿冠堡</strong><span class="hc-go">自由漫游<svg class="hc-arrow" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 7H26M20 1l6 6-6 6"/></svg></span></span></a>
     </div>
-    <div class="portal-rose"></div>
-  </div>
-  <div class="portal-copy">
-    <span class="p-kicker">CATHEDRAL · MMXXVI</span>
-    <h2>圣 殿</h2>
-    <button class="p-enter" id="pEnter">推门而入 <i>→</i></button>
-    <span class="p-note">点击进入 · 建议打开声音</span>
+    <div class="hc-year" aria-hidden="true"><i></i>MMXXVI<i></i></div>
   </div>
 </div>
+<dialog id="castleRoom" aria-label="鹿冠堡三维漫游">
+  <div class="hc-loading" role="status"><svg class="hc-sigil" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="17" stroke="currentColor" stroke-width=".6"/><circle cx="26" cy="26" r="20" stroke="currentColor" stroke-width=".5" stroke-dasharray="1.1 2.04"/><path d="M26 0 29 21 43 9 31 23 52 26 31 29 43 43 29 31 26 52 23 31 9 43 21 29 0 26 21 23 9 9 23 21Z" fill="currentColor"/><path d="m26 21 3 5-3 5-3-5z" fill="#282018"/></svg><span>正在打开城门</span></div>
+  <button type="button" id="hcCancel">返回</button>
+</dialog>
 
 <!-- 载入 -->
 <div id="loader">
@@ -2286,6 +2187,7 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
     <li><a href="#skills">能力</a></li>
     <li><a href="#works">作品</a></li>
     <li><a href="#contact">联系</a></li>
+    <li><a class="hc-nav" data-castle href="/hartcrown/"><svg class="hc-door-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M2 21V7l3.5-4L9 7v3h6V7l3.5-4L22 7v14H15v-4a3 3 0 0 0-6 0v4ZM2 8h7m6 0h7M5.5 12v3m13-3v3M12 10V2l4 1.6L12 5"/></svg>鹿冠堡</a></li>
   </ul>
 
   <a class="nav-cta" href="#contact"><i></i>取得联系</a>
@@ -2303,6 +2205,7 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
     <li><i>04</i><a href="#skills">能力</a></li>
     <li><i>05</i><a href="#works">作品</a></li>
     <li><i>06</i><a href="#contact">联系</a></li>
+    <li><i>07</i><a class="hc-nav" data-castle href="/hartcrown/"><svg class="hc-door-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M2 21V7l3.5-4L9 7v3h6V7l3.5-4L22 7v14H15v-4a3 3 0 0 0-6 0v4ZM2 8h7m6 0h7M5.5 12v3m13-3v3M12 10V2l4 1.6L12 5"/></svg>鹿冠堡</a></li>
   </ol>
 </div>
 
@@ -2392,7 +2295,7 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
         <li class="rv" style="--d:.06s"><a href="#creed"><i>贰</i><b>信条</b><em>三条原则，一套做事的方法</em></a></li>
         <li class="rv" style="--d:.1s"><a href="#journey"><i>叁</i><b>经历</b><em>2026 年真实发生的事</em></a></li>
         <li class="rv" style="--d:.14s"><a href="#skills"><i>肆</i><b>能力</b><em>正在打磨的手艺与工具</em></a></li>
-        <li class="rv" style="--d:.18s"><a href="#works"><i>伍</i><b>作品</b><em>两件仍在进行的事</em></a></li>
+        <li class="rv" style="--d:.18s"><a href="#works"><i>伍</i><b>作品</b><em>校园赛事、本站与鹿冠堡</em></a></li>
         <li class="rv" style="--d:.22s"><a href="#contact"><i>陆</i><b>联系</b><em>邮箱与三个渠道</em></a></li>
       </ol>
     </div>
@@ -2693,7 +2596,7 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
           <h2 class="rv-clip">正在<span class="gold">发生的事</span></h2>
         </div>
         <p class="sec-desc rv" style="--d:.15s">
-          两件事，都还在进行中。没有终稿，只有下一版。
+          从校园里的挑战赛，到这座可以走进去的城堡。
         </p>
       </div>
 
@@ -2719,13 +2622,22 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
             <h3>此刻 · 本站</h3>
             <p>把这段日子的光与影，留在同一座建筑里。</p>
           </div>
-          <span class="w-meta"><i class="st blue"></i>持续 · HTML / CSS / Canvas</span>
+          <span class="w-meta"><i class="st blue"></i>持续 · HTML / CSS / Three.js</span>
           <span class="w-arrow">+</span>
           <div class="w-detail">
-            <p><em>进展</em>单文件、无依赖，所有动效手写。</p>
-            <p><em>下一步</em>补上作品图片，继续压缩体积与加载速度。</p>
+            <p><em>进展</em>滚动页面，沿着圣殿的中轴穿过个人档案。</p>
+            <p><em>下一步</em>继续优化画面和加载速度。</p>
           </div>
         </div>
+        <a class="hc-work rv" href="/hartcrown/" data-castle style="--d:.19s" aria-label="进入第三件作品，漫游鹿冠堡">
+          <img alt="" src="lib/hartcrown/castle.jpg" width="1536" height="714" loading="lazy">
+          <div>
+            <span>03　/　THREE.JS</span>
+            <h3>鹿冠堡</h3>
+            <p>穿过双塔门楼，沿着石阶登上东墙。<br>从那里望出去，整片湖谷都在脚下。</p>
+            <span class="hc-go">进入城堡<svg class="hc-arrow" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 7H26M20 1l6 6-6 6"/></svg></span>
+          </div>
+        </a>
       </div>
 
     </div>
@@ -2829,6 +2741,7 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
     <li><span>点击背景</span><b>星火</b></li>
     <li><span>连点印章 3 次</span><b>手记</b></li>
     <li><span>点击作品 / 时间线</span><b>展开细节</b></li>
+    <li><span>打开鹿冠堡</span><b>滑动鼠标环视</b></li>
     <li><span>按 G</span><b>显示网格</b></li>
     <li><span>按 P</span><b>播放 / 暂停</b></li>
     <li><span>还有一件事</span><b>不告诉你</b></li>
@@ -3113,7 +3026,7 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
     var bar = document.getElementById('progress');
     var top = document.getElementById('toTop');
     var ring = document.getElementById('topRing');
-    var links = [].slice.call(document.querySelectorAll('.nav-links a'));
+    var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
     var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
     var C = 2 * Math.PI * 20.5;
 
@@ -3617,7 +3530,7 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
 </script>
 
 <script src="lib/three.min.js"></script>
-<script src="lib/cathedral3d.js"></script>
+<script src="lib/cathedral3d.js?v=hartcrown-1"></script>
 <script>
 (function(){
   'use strict';
@@ -3647,36 +3560,10 @@ main h2, main h3, main p, .w-meta, .tl-date, .fig .c, .index-list em,
     }
   })();
 
-  /* 入口 */
-  (function portal(){
-    var portal = document.getElementById('portal');
-    var btn = document.getElementById('pEnter');
-    if (!portal || !btn) return;
-    var entered = false;
-    document.body.classList.add('portal-open');
-    function enter(){
-      if (entered) return;
-      entered = true;
-      portal.classList.add('opening');
-      document.body.classList.add('entered');
-      var l = document.getElementById('loader');
-      if (l) l.classList.add('done');
-      document.body.classList.remove('portal-open');
-      setTimeout(function(){ portal.classList.add('gone'); }, 1500);
-    }
-    btn.addEventListener('click', function(e){ e.stopPropagation(); enter(); });
-    document.addEventListener('keydown', function(e){
-      if (!entered && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); enter(); }
-    });
-    portal.addEventListener('click', function(e){
-      if (e.target === portal || e.target.classList.contains('portal-wall') || e.target.classList.contains('portal-arch')) enter();
-    });
-  })();
-
-  if (window.initCathedral3D) window.initCathedral3D(document.getElementById('cathedral-gl'));
-
 })();
 </script>
+<script src="lib/hartcrown/entrance.js?v=1"></script>
+<noscript><a class="hc-nojs" href="/hartcrown/">鹿冠堡需要浏览器启用 JavaScript</a></noscript>
 
 </body>
 </html>
